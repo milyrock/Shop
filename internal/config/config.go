@@ -1,13 +1,14 @@
 package config
 
 import (
+	"fmt"
 	"os"
 
 	"gopkg.in/yaml.v3"
 )
 
 type Config struct {
-	Database DatabaseConfig `yaml:"database"`
+	Database DatabaseConfig `yaml:"postgres"`
 }
 
 type DatabaseConfig struct {
@@ -15,6 +16,7 @@ type DatabaseConfig struct {
 	Host     string `yaml:"host"`
 	Username string `yaml:"username"`
 	Password string `yaml:"password"`
+	Network  string `yaml:"network"`
 	Port     string `yaml:"port"`
 }
 
@@ -26,7 +28,7 @@ func ReadConfig(path string) (*Config, error) {
 	if err != nil {
 		return nil, err
 	}
-
+	fmt.Println(string(file))
 	expanded_yaml := os.ExpandEnv(string(file))
 
 	err = yaml.Unmarshal([]byte(expanded_yaml), &config)
