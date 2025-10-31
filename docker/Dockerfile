@@ -1,31 +1,22 @@
 # Stage 1: сборка
-FROM golang:1.21-alpine AS builder
+FROM golang:1.24-alpine AS builder
 
 WORKDIR /app
 
-# Копируем go.mod/go.sum и скачиваем зависимости
+# Копируем go.mod и go.sum, скачиваем зависимости
 COPY go.mod go.sum ./
 RUN go mod download
 
-# Копируем весь код
+# Копируем остальной код
 COPY . .
 
 # Собираем бинарь
-RUN go build -o main ./cmd/app
+RUN go build -o main ./cmd
 
-# Stage 2: runtime
+# Stage 2: минимальный рантайм
 FROM alpine:latest
-
-WORKDIR /app
-
-# Копируем бинарь из builder
+WORKDIR /root/
 COPY --from=builder /app/main .
+COPY config ./config
 
-# Копируем конфиги (если нужны)
-COPY --from=builder /app/config ./config
-
-# Экспонируем порт
-EXPOSE 8080
-
-# Команда запуска
 CMD ["./main"]

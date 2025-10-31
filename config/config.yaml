@@ -1,12 +1,7 @@
-database:
-  postgres:
-    conn_config:
-      network: tcp
-      database: ${POSTGRES_DB}
-      host: ${POSTGRES_HOST}
-      port: ${POSTGRES_PORT}
-      username: ${POSTGRES_USER}
-      password: ${POSTGRES_PASSWORD}
-    max_open_conns: 0
-    max_idle_conns: 2
-    conn_max_idle_time: 0s
+postgres:
+  network: tcp
+  database: ${POSTGRES_DB}
+  host: ${POSTGRES_HOST}
+  port: ${POSTGRES_PORT}
+  username: ${POSTGRES_USER}
+  password: ${POSTGRES_PASSWORD}
