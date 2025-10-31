@@ -13,5 +13,5 @@ func main() {
 	if err != nil {
 		fmt.Println("Couldn't read the config", err)
 	}
-	fmt.Println(config)
+	fmt.Println("-------[DEBUG]-----", config)
 }

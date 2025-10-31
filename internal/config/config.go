@@ -20,7 +20,6 @@ type DatabaseConfig struct {
 	Port     string `yaml:"port"`
 }
 
-// Read config считать из конфига.ямл, зануть в структуру
 func ReadConfig(path string) (*Config, error) {
 	var config Config
 
